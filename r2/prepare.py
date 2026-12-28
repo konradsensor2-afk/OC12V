@@ -32,7 +32,8 @@ p.write_text(s)
 p=P('work/serwer/web/tel.js')
 s=p.read_text()
 change("toast(S.on?'Wysłano: '+t.trim():'Zapisane. Wyślę, gdy wróci łączność.')","toast('Meldunek oczekuje na potwierdzenie')")
-change('if(t)rapW(t());return N0(x)',"""if(t)rapW('Zlecono • '+t());const ret=N0(x);if(['msg','req','awar'].includes(x.k))pending12.set(x.id,x.k);return ret""")
+s=s.replace('Przyjęte. Sztab dostał odpowiedź.', 'Przyjęte lokalnie. Oczekiwanie na potwierdzenie.').replace("'msg','req','awar'","'msg','req','awar','task'")
+change('if(t)rapW(t());return N0(x)',"""if(t)rapW('Zlecono • '+t());const ret=N0(x);if(['msg','req','awar','task'].includes(x.k))pending12.set(x.id,x.k);return ret""")
 s=re.sub(r"czeka\('Awaria: '.*?\);N.put","N.put",s)
 s=re.sub(r"czeka\('Zapotrzebowanie: '.*?\);const g=","const g=",s)
 s=s.replace("czeka('Raport dzienny');","")
@@ -50,13 +51,27 @@ change("+(S.q?' • Nie wylogowuj się':'')","+(S.q?' • Nie wylogowuj się':''
 p.write_text(s)
 shutil.copy('work/serwer/web/ikona.ico','decoded/assets/ikona.ico')
 for name in ['tel.js','t.html']:shutil.copy('work/serwer/web/'+name,'decoded/assets/'+name)
+# Rebuild the UTF-16 string pool of the fixed base manifest, keeping all resource IDs.
+import struct
 p=P('decoded/AndroidManifest.xml')
-s=p.read_text()
-change('package="org.konradszewcctvg.oc"','package="org.konradszewcctvg.oc.test12"')
-s=s.replace('android:name=".','android:name="org.konradszewcctvg.oc.').replace('Ochrona Cywilna','Sokół OC 12V R2 TEST')
-p.write_text(s)
-p=P('decoded/apktool.yml')
-s=p.read_text()
-s=re.sub(r'versionCode:.*',"versionCode: '12002'",s)
-s=re.sub(r'versionName:.*',"versionName: 12V-R2-TEST",s)
-p.write_text(s)
+b=p.read_bytes()
+u=lambda n:struct.pack('<I',n)
+assert struct.unpack_from('<HHIIIIII',b,8)==(1,28,2804,61,0,0,272,0)
+pkg='org.konradszewcctvg.oc'
+repl={pkg:pkg+'.test12','Ochrona Cywilna':'Sokół OC 12V R2 TEST','0.8.0':'12V-R2-TEST'}
+for c in ['.Dosylanie','.Pozycja','.Ekran']:repl[c]=pkg+c
+pool=offsets=b''
+for off in struct.unpack_from('<61I',b,36):
+ i=280+off
+ n=struct.unpack_from('<H',b,i)[0]
+ value=b[i+2:i+2+n*2].decode('utf-16le')
+ value=repl.pop(value,value)
+ offsets+=u(len(pool))
+ pool+=struct.pack('<H',len(value))+value.encode('utf-16le')+bytes(2)
+assert not repl
+pool+=bytes(-len(pool)%4)
+chunk=b[8:12]+u(272+len(pool))+b[16:36]+offsets+pool
+body=chunk+b[2812:]
+v=u(9)+u(0xffffffff)+bytes.fromhex('08000010')+u(11)
+assert body.count(v)==1
+p.write_bytes(b[:4]+u(8+len(body))+body.replace(v,v[:-4]+u(12002)))

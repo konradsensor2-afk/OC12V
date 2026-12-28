@@ -1,10 +1,9 @@
 set -euo pipefail
 sudo apt-get update -qq
-sudo apt-get install -y -qq apktool libsmali-java >/dev/null
-apktool --version
+sudo apt-get install -y -qq libsmali-java >/dev/null
 unzip -qo base.zip -d work
 python3 patch/apply.py
-apktool d -f -s work/serwer/web/ochrona-cywilna.apk -o decoded
+unzip -qo work/serwer/web/ochrona-cywilna.apk -d decoded
 python3 r2/prepare.py
 node --check decoded/assets/tel.js
 node --test r2/test.js tests/report.js
@@ -20,7 +19,7 @@ ls all/$pkg
 rm all/$pkg/Rdzen*.smali
 cp new/$pkg/*.smali all/$pkg/
 smali a all -o decoded/classes.dex
-apktool b decoded -o unsigned2.apk
+(cd decoded && zip -0 -q -r ../unsigned2.apk AndroidManifest.xml classes.dex resources.arsc res assets)
 "$bt/zipalign" -f 4 unsigned2.apk aligned.apk
 export SIGNPASS=$(openssl rand -hex 24)
 keytool -genkeypair -keystore test.p12 -alias test -storepass:env SIGNPASS -keyalg RSA -keysize 3072 -validity 365 -dname "CN=CCTVG OC12V R2 TEST"
