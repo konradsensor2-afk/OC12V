@@ -1,0 +1,17 @@
+name: Test HTML
+on:
+  push:
+    paths: ['make.py','demo.js','check.py','.github/workflows/html.yml']
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -qo base.zip -d work
+          python3 patch/apply.py
+          python3 make.py
+          pip install playwright -q
+          python3 check.py
