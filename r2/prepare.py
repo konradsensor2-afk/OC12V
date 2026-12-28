@@ -58,7 +58,7 @@ b=p.read_bytes()
 u=lambda n:struct.pack('<I',n)
 assert struct.unpack_from('<HHIIIIII',b,8)==(1,28,2804,61,0,0,272,0)
 pkg='org.konradszewcctvg.oc'
-repl={pkg:pkg+'.test12','Ochrona Cywilna':'Sokół OC 12V R2 TEST','0.8.0':'12V-R2-TEST'}
+repl={pkg:pkg+'.test12','Ochrona Cywilna':'Sokół Ochrona Cywilna 12V','0.8.0':'12V-R3-TEST'}
 for c in ['.Dosylanie','.Pozycja','.Ekran']:repl[c]=pkg+c
 pool=offsets=b''
 for off in struct.unpack_from('<61I',b,36):
@@ -74,4 +74,4 @@ chunk=b[8:12]+u(272+len(pool))+b[16:36]+offsets+pool
 body=chunk+b[2812:]
 v=u(9)+u(0xffffffff)+bytes.fromhex('08000010')+u(11)
 assert body.count(v)==1
-p.write_bytes(b[:4]+u(8+len(body))+body.replace(v,v[:-4]+u(12002)))
+p.write_bytes(b[:4]+u(8+len(body))+body.replace(v,v[:-4]+u(12003)))

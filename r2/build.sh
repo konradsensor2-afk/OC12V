@@ -5,6 +5,10 @@ unzip -qo base.zip -d work
 python3 patch/apply.py
 unzip -qo work/serwer/web/ochrona-cywilna.apk -d decoded
 python3 r2/prepare.py
+python3 r2/ui.py
+node --check work/serwer/web/app.js
+python3 make.py
+cp Sokol-OC-12V-*.html out/
 node --check decoded/assets/tel.js
 node --test r2/test.js tests/report.js
 bt=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d|sort -V|tail -1)
@@ -28,19 +32,20 @@ apk=work/serwer/web/ochrona-cywilna.apk
 "$bt/apksigner" verify --verbose "$apk"
 "$bt/aapt" dump badging "$apk" >meta
 head -15 meta
-grep -q "name='org.konradszewcctvg.oc.test12' versionCode='12002'" meta
+grep -q "name='org.konradszewcctvg.oc.test12' versionCode='12003'" meta
 rm -f "$apk.idsig"
-cp "$apk" out/Sokol-OC-12V-R2-TEST.apk
+cp "$apk" out/Sokol-OC-12V-R3-TEST.apk
+sed -i "s/12V-RC1/12V-R3-TEST/g" work/instalator/installer-test.go
 cp patch/*.txt work/instalator/
 cp patch/*.txt out/
-sed -i 's/12V-RC1/12V-R2-TEST/g' work/serwer/main.go work/instalator/installer-test.go
+sed -i 's/12V-RC1/12V-R3-TEST/g' work/serwer/main.go work/instalator/installer-test.go
 (cd work/serwer && gofmt -w phones.go local.go && go test -mod=vendor .)
 for arch in 386 amd64; do
   bits=x86
   if [[ $arch == amd64 ]]; then bits=x64; fi
   export GOOS=windows GOARCH=$arch CGO_ENABLED=0
   (cd work/serwer && go build -mod=vendor -trimpath -ldflags="-s -w -H=windowsgui" -o ../instalator/Sokol-Ochrona-Cywilna.exe .)
-  (cd work/instalator && go build -trimpath -ldflags="-s -w" -o "../../out/Sokol-OC-12V-R2-Setup-$bits-TEST.exe" installer-test.go)
+  (cd work/instalator && go build -trimpath -ldflags="-s -w" -o "../../out/Sokol-OC-12V-R3-Setup-$bits-TEST.exe" installer-test.go)
   file work/instalator/*.exe out/*"$bits"*.exe
 done
 (cd out && sha256sum *.exe *.apk > SHA256SUMS.txt)

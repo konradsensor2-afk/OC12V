@@ -1,4 +1,4 @@
-name: OC12V R2
+name: OC12V R3
 on:
   push:
     paths: ['r2/**']
@@ -6,6 +6,24 @@ on:
 permissions:
   contents: read
 jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -qo base.zip -d work
+          python3 patch/apply.py
+          unzip -qo work/serwer/web/ochrona-cywilna.apk -d decoded
+          python3 r2/prepare.py
+          python3 r2/ui.py
+          python3 make.py
+          pip install playwright -q
+          python3 r2/uitest.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Podglad-12V
+          path: "*.png"
   build:
     runs-on: ubuntu-latest
     steps:
@@ -17,6 +35,6 @@ jobs:
       - run: bash r2/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Sokol-OC-12V-R2-TEST
+          name: Sokol-OC-12V-R3-TEST
           path: out/
           if-no-files-found: error
