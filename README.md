@@ -1,3 +1,3 @@
-# SOKÓŁ – Pełna Ochrona Cywilna 12V by CCTVG
+CCTVG • SOKÓŁ – Pełna Ochrona Cywilna 12V
 
-Gałąź rozwojowa Enterprise PRO na bazie OC 0.9.1. Wyłącznie do testów. Wydanie produkcyjne wymaga akceptacji po testach Windows i Android.
+Wersja testowa. base.zip to oryginał OC 0.9.1. build.sh nakłada zmiany z patch/ na kopię źródeł i buduje wydanie w GitHub Actions.

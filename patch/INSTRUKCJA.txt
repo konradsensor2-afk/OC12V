@@ -1,0 +1,7 @@
+SOKÓŁ – Pełna Ochrona Cywilna 12V • CCTVG • TEST
+Pracuj na kopii danych. Zamknij poprzednią aplikację. Wybierz instalator zgodny z systemem.
+Uruchom Sokol-Ochrona-Cywilna.exe. Serwer uruchamia się wraz z aplikacją.
+Na nowej instalacji dostęp administratora lokalnego zależy od ochrony konta Windows.
+Nie używaj na współdzielonym koncie. Dotychczasowe konta zachowują uwierzytelnienie.
+APK ma podpis testowy. Testuj na osobnym urządzeniu bez danych operacyjnych.
+Nie odinstalowuj starej aplikacji z niewysłanymi zgłoszeniami.
