@@ -26,6 +26,7 @@ with sync_playwright() as pw:
     assert not f.locator('#side').is_visible()
     f.locator('#fold12').click()
     assert f.locator('#side').is_visible()
+    assert f.locator('#side').bounding_box()['y']>=f.locator('#fold12').bounding_box()['y']+f.locator('#fold12').bounding_box()['height']
     print('Icons',f.locator('#nav svg path').evaluate_all("els=>els.slice(0,8).map(e=>e.getAttribute('d').length)"))
     f.locator('#tools [data-a=drawr]').click()
     p.mouse.click(440,470);p.mouse.click(604,540)

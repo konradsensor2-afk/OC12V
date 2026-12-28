@@ -35,3 +35,13 @@ for n in ['tel.js','t.html']:(P('decoded/assets')/n).write_bytes((w/n).read_byte
 p=P('work/instalator/installer-test.go')
 s=p.read_text().replace('SOKOL OCHRONA CYWILNA 12V-RC1','Sokół Ochrona Cywilna 12V • R3')
 p.write_text(s)
+# Keep the offline preview visibly distinct from real connectivity.
+p=P('make.py')
+s=p.read_text().replace('Sokół OC 12V • ','Sokół Ochrona Cywilna 12V • ').replace("s=read(m[1]).replace(","s=read(m[1]).replace('Serwer przyjął zgłoszenie','Symulacja odbioru').replace('Meldunek oczekuje na potwierdzenie','Meldunek • symulacja lokalna').replace(")
+p.write_text(s)
+p=P('demo.js')
+s=p.read_text().replace("if(x.k==='task')","if(x.id)state.ack12=[...(state.ack12||[]),x.id].slice(-100);if(x.k==='task')").replace("else if(x.k==='mark')state.mark.push({...x,lat:x.lat??x.la,lng:x.lng??x.lo})","else if(x.k==='mark')setTimeout(save,0)")
+p.write_text(s)
+p=P('patch/INSTRUKCJA.txt')
+s=p.read_text().replace('SOKÓŁ – Pełna Ochrona Cywilna 12V','Sokół Ochrona Cywilna 12V')
+p.write_text(s+'\nR3 • Trasy zaznacza się ręcznie. Szkic telefonu nie jest przesyłany do sztabu.\n')

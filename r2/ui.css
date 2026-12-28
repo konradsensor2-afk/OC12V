@@ -12,7 +12,7 @@
 #tools.small12{grid-template-columns:42px}
 #tools button:focus-visible,#fold12:focus-visible{outline:3px solid #ffe080}
 .knob12{background:white;border:3px solid #006caa;border-radius:50%;box-shadow:0 1px 5px #0009}
-@media(min-width:900px){#side{top:58px}body.fold12 #find,body.fold12 #low,body.fold12 #tick,body.fold12.wide #panel{left:10px}body.fold12 #fold12{width:124px}}
+@media(min-width:900px){body #side{top:58px!important}body.fold12 #find,body.fold12 #low,body.fold12 #tick,body.fold12.wide #panel{left:10px}body.fold12 #fold12{width:124px}}
 @media(min-width:900px) and (max-width:1180px){#fold12{width:180px}}
 @media(max-width:899px){#fold12{top:auto;bottom:69px;left:5px;width:auto;font-size:13px;min-height:36px}body.fold12 #fold12{bottom:6px}#tools{grid-template-columns:repeat(2,40px);max-height:55vh}#tools span{display:none}#tools button{width:40px;min-height:40px}}
 @media print{#fold12,#tools{display:none!important}}
