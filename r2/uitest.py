@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
- for m,w in [('Telefon',390),('Windows',1440)]:
+ for m,w in [('Windows',1440),('Telefon',390)]:
   p=b.new_page(viewport=dict(width=w,height=900));p.set_default_timeout(4000)
   p.on('pageerror',lambda e: print('JS error',str(e)[:140],e.stack[:120]))
   p.goto(Path('Sokol-OC-12V-'+m+'.html').resolve().as_uri())
@@ -10,6 +10,10 @@ with sync_playwright() as pw:
   f=p.frames[-1]
   try:
    if m=='Telefon':
+    for _ in range(4):
+     q=f.locator('[data-a=powzam]')
+     if not q.count():break
+     q.first.click()
     f.locator('nav [data-i=mapa]').click()
     f.locator('[data-pen=kit]').click()
     f.locator('[data-pen=line]').click()

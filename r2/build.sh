@@ -8,6 +8,7 @@ python3 r2/prepare.py
 python3 r2/ui.py
 node --check work/serwer/web/app.js
 python3 make.py
+mkdir -p out
 cp Sokol-OC-12V-*.html out/
 node --check decoded/assets/tel.js
 node --test r2/test.js tests/report.js
@@ -22,11 +23,12 @@ pkg=org/konradszewcctvg/oc
 ls all/$pkg
 rm all/$pkg/Rdzen*.smali
 cp new/$pkg/*.smali all/$pkg/
+python3 r2/abi.py
 smali a all -o decoded/classes.dex
 (cd decoded && zip -0 -q -r ../unsigned2.apk AndroidManifest.xml classes.dex resources.arsc res assets)
 "$bt/zipalign" -f 4 unsigned2.apk aligned.apk
 export SIGNPASS=$(openssl rand -hex 24)
-keytool -genkeypair -keystore test.p12 -alias test -storepass:env SIGNPASS -keyalg RSA -keysize 3072 -validity 365 -dname "CN=CCTVG OC12V R2 TEST"
+keytool -genkeypair -keystore test.p12 -alias test -storepass:env SIGNPASS -keyalg RSA -keysize 3072 -validity 365 -dname "CN=CCTVG OC12V R3 TEST"
 apk=work/serwer/web/ochrona-cywilna.apk
 "$bt/apksigner" sign --ks test.p12 --ks-pass env:SIGNPASS --out "$apk" aligned.apk
 "$bt/apksigner" verify --verbose "$apk"
